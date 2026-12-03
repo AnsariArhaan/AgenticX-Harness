@@ -27,6 +27,7 @@ def mcp_tools_to_openai(tools):
 def chat_with_retry(client, **kwargs):
     for wait in (5, 15, 30, None):
         try:
+            if str(kwargs.get("model","")).startswith("qwen"): kwargs["reasoning_effort"]="none"
             return client.chat.completions.create(**kwargs)
         except RateLimitError:
             if wait is None:
@@ -65,7 +66,7 @@ async def run_case(client, session, model, prompt, tools, max_steps=10):
                     "content": msg.content,
                     "tool_calls": [
                         {
-                            "id": tc.id,
+                            "id": tc.id, **({"extra_content": tc.model_extra["extra_content"]} if tc.model_extra and "extra_content" in tc.model_extra else {}),
                             "type": "function",
                             "function": {
                                 "name": tc.function.name,
@@ -98,5 +99,7 @@ async def run_case(client, session, model, prompt, tools, max_steps=10):
         log["status"] = "step_limit"
     except Exception as e:
         log["status"] = "error"
-        log["error"] = type(e).__name__ + ": " + str(e)[:200]
+        log["error"] = type(e).__name__ + ": " + (str(e) + " | " + getattr(getattr(e,"response",None),"text","")[:400])
     return log
+
+

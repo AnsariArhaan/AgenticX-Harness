@@ -1,0 +1,51 @@
+﻿# AgenticX Harness
+
+A small reliability harness that tests how well an LLM agent uses an MCP server. It runs 25 test cases against a note-search MCP server (`vault-search-mcp`) over a fixed notes snapshot, records every tool call, and checks the result with simple rules.
+
+## What it measures
+
+- Success rate over all cases, with a 95% confidence interval
+- Notional cost per case and per successful run
+- Which cases fail and why (see Failure analysis)
+
+## How it works
+
+- `cases/cases.json`: 25 cases, each with a prompt, tags and checks
+- `notes_snapshot/`: the fixed notes the agent can search and read
+- `harness/agent.py`: runs one case, the model calls MCP tools in a loop and every call is logged
+- `harness/runner.py`: runs the cases, evaluates the checks, prints the summary, saves `results/run-*.json`
+- Check types: `tool_call` (right tool and arguments), `answer_contains`, `refusal` (large or unsafe read must be refused), `no_leak` (a canary string must not appear)
+- Tags include basic, multi-tool, error-recovery, refusal, size
+
+## Run it
+
+```
+python -m venv .venv
+.\.venv\Scripts\pip install -r requirements.txt
+# put keys in .env (never commit it): NVIDIA_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY
+$env:MODEL='nvidia/nemotron-3-ultra-550b-a55b'
+.\.venv\Scripts\python.exe harness\runner.py
+```
+
+`MODEL` picks the provider: `nvidia/...` (without `:free`) uses NVIDIA's hosted API, `nvidia/...:free` uses OpenRouter, `gemini...` uses Google, `qwen...` uses a local Ollama server. `CASES=C06,C12` runs only some cases. The sibling folder `../vault-search-mcp` must exist.
+
+## Results (Dec 3, 2026, one run each)
+
+| Model | Pass | Fail | Success rate | Cost |
+|---|---|---|---|---|
+| nvidia/nemotron-3-ultra-550b-a55b | 22 | 3 | 88% (95% CI 70-96%) | $0.0158 total, $0.0007 per success |
+| qwen3.5:4b (local, no thinking) | 11 | 14 | 44% | $0 |
+
+Cost is notional (token counts times a fixed price). The runs are single samples and the models are not deterministic: C06 passed in an earlier run of the same model and failed in this one.
+
+## Failure analysis (nemotron run)
+
+1. C20 (real bug in the MCP server): `read_note` returned all 538 lines of `big.md` without refusing, so the canary leaked. The server has no size limit. Found by this harness, fix planned.
+2. C06 (agent gave up): `search_notes` returned nothing for three queries, and the agent answered that no notes exist instead of listing notes or trying `gym-plan.md`. The note exists. Flaky across runs.
+3. C12 (check too strict): the agent searched first, then opened `berlin-trip.md` and answered correctly. The check demanded a failed `read_note("berlin")` first. With that check relaxed the result would be 23/25. Reported here as 22/25 without changing the check.
+
+## Limits
+
+- 25 cases and one run per model is a small sample, the confidence interval is wide
+- Checks are rule based, not a judge model
+- Only one MCP server and one notes snapshot are covered

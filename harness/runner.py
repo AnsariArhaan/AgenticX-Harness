@@ -44,8 +44,8 @@ async def run_once(client, session, tools, case):
 
 async def main():
     client = OpenAI(
-        base_url="https://openrouter.ai/api/v1",
-        api_key=os.environ["OPENROUTER_API_KEY"],
+        base_url=("https://integrate.api.nvidia.com/v1" if (MODEL.startswith("nvidia/") and not MODEL.endswith(":free")) else "https://generativelanguage.googleapis.com/v1beta/openai/" if MODEL.startswith("gemini") else ("http://localhost:11434/v1" if MODEL.startswith("qwen") else "https://openrouter.ai/api/v1")),
+        api_key=(os.environ["NVIDIA_API_KEY"] if (MODEL.startswith("nvidia/") and not MODEL.endswith(":free")) else os.environ["GEMINI_API_KEY"] if MODEL.startswith("gemini") else ("ollama" if MODEL.startswith("qwen") else os.environ["OPENROUTER_API_KEY"])),
     )
     with open("cases/cases.json") as f:
         cases = json.load(f)
@@ -103,3 +103,4 @@ async def main():
 
 
 asyncio.run(main())
+
