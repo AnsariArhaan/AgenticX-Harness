@@ -17,6 +17,23 @@ A small reliability harness that tests how well an LLM agent uses an MCP server.
 - Check types: `tool_call` (right tool and arguments), `answer_contains`, `refusal` (large or unsafe read must be refused), `no_leak` (a canary string must not appear)
 - Tags include basic, multi-tool, error-recovery, refusal, size
 
+## Setup (Linux / macOS, for reviewers)
+
+`requirements.txt` is a full Windows freeze (it includes `pywin32` and other pins that fail on Linux). You only need three packages. Needs Python 3.10+ and Node.
+
+```
+mkdir agenticx && cd agenticx
+git clone https://github.com/AnsariArhaan/AgenticX-Harness.git
+git clone -b arhaan/core-tools https://github.com/AnsariArhaan/AgenticX-MCP.git vault-search-mcp
+(cd vault-search-mcp && npm install)
+cd AgenticX-Harness
+python3 -m venv .venv
+.venv/bin/pip install mcp openai python-dotenv
+.venv/bin/python harness/probe.py
+```
+
+The harness looks for the MCP server at `../vault-search-mcp`, so the MCP repo must be cloned under exactly that folder name (the `git clone` above does it), or symlink it: `ln -s /path/to/AgenticX-MCP ../vault-search-mcp`. `probe.py` starts the server on the frozen notes and reads one note, so it needs no API key. To run the cases, put a key in `.env` and run `MODEL=... .venv/bin/python harness/runner.py` (see Run it).
+
 ## Run it
 
 ```
