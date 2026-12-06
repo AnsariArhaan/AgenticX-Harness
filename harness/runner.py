@@ -11,14 +11,13 @@ from openai import OpenAI
 
 import agent
 import checks
+import pricing
 
 load_dotenv()
 MODEL = os.environ.get("MODEL", "nvidia/nemotron-3-ultra-550b-a55b:free")
 ROOT = os.getcwd()
 SERVER = os.path.abspath(os.path.join(ROOT, "..", "vault-search-mcp"))
 VAULT = os.path.join(ROOT, "notes_snapshot")
-PRICE_IN = 0.20 / 1000000
-PRICE_OUT = 0.40 / 1000000
 
 
 def wilson(k, n):
@@ -86,15 +85,22 @@ async def main():
     lo, hi = wilson(passed, valid)
     tin = sum(r["log"].get("prompt_tokens", 0) for r in rows)
     tout = sum(r["log"].get("completion_tokens", 0) for r in rows)
-    cost = tin * PRICE_IN + tout * PRICE_OUT
+    cost, cost_label = pricing.compute(MODEL, tin, tout)
+    missing = sum(r["log"].get("usage_missing", 0) for r in rows)
     print("")
     print("MODEL", MODEL)
     print("pass", passed, "fail", failed, "errored", errored, "of", len(rows))
     if valid:
         print("success rate (errored excluded): %.0f%%  95%% CI %.0f%%-%.0f%%" % (100 * passed / valid, 100 * lo, 100 * hi))
-    print("tokens in/out:", tin, tout, " notional cost: $%.4f" % cost)
-    if passed:
-        print("notional cost per successful run: $%.4f" % (cost / passed))
+    print("tokens in/out:", tin, tout)
+    if cost is None:
+        print("cost: n/a,", cost_label)
+    else:
+        print("cost: $%.4f, %s" % (cost, cost_label))
+        if passed:
+            print("cost per successful run: $%.4f" % (cost / passed))
+    if missing:
+        print("WARNING: %d API response(s) had no token usage, so tokens and cost are undercounted and unreliable" % missing)
     for r in rows:
         if r["verdict"] == "FAIL":
             bad = [i for i, v in enumerate(r["checks"]) if not v]

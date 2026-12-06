@@ -1,0 +1,581 @@
+{
+ "_meta": {
+  "retrieved": "2026-12-04",
+  "unit": "USD per 1,000,000 tokens",
+  "billing_values": {
+   "paid": "real API price",
+   "free_tier_notional": "free to run; rates are a paid reference price used for notional cost",
+   "local": "local model, cost $0"
+  },
+  "note": "Rates copied from the source URLs on the retrieved date. Vendors change prices; re-check before relying on them. A model missing here is reported as price unknown, never costed at a guessed rate."
+ },
+ "models": {
+  "gpt-6.2-astra": {
+   "provider": "openai",
+   "input_per_1m": 8,
+   "output_per_1m": 40,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-6.2-sol": {
+   "provider": "openai",
+   "input_per_1m": 2,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-6-astra": {
+   "provider": "openai",
+   "input_per_1m": 10,
+   "output_per_1m": 50,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-6.1-sol": {
+   "provider": "openai",
+   "input_per_1m": 2,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-6.1-terra": {
+   "provider": "openai",
+   "input_per_1m": 1,
+   "output_per_1m": 5,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-6-luna": {
+   "provider": "openai",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.5,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-6-sol": {
+   "provider": "openai",
+   "input_per_1m": 2,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.6-sol": {
+   "provider": "openai",
+   "input_per_1m": 5,
+   "output_per_1m": 30,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.6-terra": {
+   "provider": "openai",
+   "input_per_1m": 2,
+   "output_per_1m": 12,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.6-luna": {
+   "provider": "openai",
+   "input_per_1m": 0.2,
+   "output_per_1m": 1.2,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.5": {
+   "provider": "openai",
+   "input_per_1m": 5,
+   "output_per_1m": 30,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.5-pro": {
+   "provider": "openai",
+   "input_per_1m": 30,
+   "output_per_1m": 180,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.4": {
+   "provider": "openai",
+   "input_per_1m": 2.5,
+   "output_per_1m": 15,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.4-pro": {
+   "provider": "openai",
+   "input_per_1m": 30,
+   "output_per_1m": 180,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.4-mini": {
+   "provider": "openai",
+   "input_per_1m": 0.75,
+   "output_per_1m": 4.5,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.4-nano": {
+   "provider": "openai",
+   "input_per_1m": 0.2,
+   "output_per_1m": 1.25,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.2": {
+   "provider": "openai",
+   "input_per_1m": 1.75,
+   "output_per_1m": 14,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.2-pro": {
+   "provider": "openai",
+   "input_per_1m": 21,
+   "output_per_1m": 168,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5.1": {
+   "provider": "openai",
+   "input_per_1m": 1.25,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5": {
+   "provider": "openai",
+   "input_per_1m": 1.25,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5-mini": {
+   "provider": "openai",
+   "input_per_1m": 0.25,
+   "output_per_1m": 2,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5-nano": {
+   "provider": "openai",
+   "input_per_1m": 0.05,
+   "output_per_1m": 0.4,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-5-pro": {
+   "provider": "openai",
+   "input_per_1m": 15,
+   "output_per_1m": 120,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-4.1": {
+   "provider": "openai",
+   "input_per_1m": 2,
+   "output_per_1m": 8,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-4.1-mini": {
+   "provider": "openai",
+   "input_per_1m": 0.4,
+   "output_per_1m": 1.6,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-4o": {
+   "provider": "openai",
+   "input_per_1m": 2.5,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "gpt-4o-mini": {
+   "provider": "openai",
+   "input_per_1m": 0.15,
+   "output_per_1m": 0.6,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "o3-pro": {
+   "provider": "openai",
+   "input_per_1m": 20,
+   "output_per_1m": 80,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "o3": {
+   "provider": "openai",
+   "input_per_1m": 2,
+   "output_per_1m": 8,
+   "billing": "paid",
+   "source": "https://platform.openai.com/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Standard tier, short-context rate, uncached input."
+  },
+  "claude-fable-5.2": {
+   "provider": "anthropic",
+   "input_per_1m": 8,
+   "output_per_1m": 40,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-mythos-5.2": {
+   "provider": "anthropic",
+   "input_per_1m": 8,
+   "output_per_1m": 40,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-fable-5.1": {
+   "provider": "anthropic",
+   "input_per_1m": 10,
+   "output_per_1m": 50,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-mythos-5.1": {
+   "provider": "anthropic",
+   "input_per_1m": 10,
+   "output_per_1m": 50,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-fable-5": {
+   "provider": "anthropic",
+   "input_per_1m": 10,
+   "output_per_1m": 50,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-mythos-5": {
+   "provider": "anthropic",
+   "input_per_1m": 10,
+   "output_per_1m": 50,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-opus-5.5": {
+   "provider": "anthropic",
+   "input_per_1m": 4,
+   "output_per_1m": 20,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-opus-5": {
+   "provider": "anthropic",
+   "input_per_1m": 5,
+   "output_per_1m": 25,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-opus-4.8": {
+   "provider": "anthropic",
+   "input_per_1m": 5,
+   "output_per_1m": 25,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-opus-4.7": {
+   "provider": "anthropic",
+   "input_per_1m": 5,
+   "output_per_1m": 25,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-opus-4.6": {
+   "provider": "anthropic",
+   "input_per_1m": 5,
+   "output_per_1m": 25,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-opus-4.5": {
+   "provider": "anthropic",
+   "input_per_1m": 5,
+   "output_per_1m": 25,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-sonnet-5.5": {
+   "provider": "anthropic",
+   "input_per_1m": 2,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-sonnet-5": {
+   "provider": "anthropic",
+   "input_per_1m": 2,
+   "output_per_1m": 10,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-sonnet-4.6": {
+   "provider": "anthropic",
+   "input_per_1m": 3,
+   "output_per_1m": 15,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "claude-haiku-5.5": {
+   "provider": "anthropic",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.5,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ. Rate for prompts up to 100,000 tokens; above that it is $0.50 in / $2.50 out."
+  },
+  "claude-haiku-4.5": {
+   "provider": "anthropic",
+   "input_per_1m": 1,
+   "output_per_1m": 5,
+   "billing": "paid",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Base input rate (no prompt-cache discounts or write surcharges). Id is the display name lowercased; the real API id may differ."
+  },
+  "gemini-4-carbon": {
+   "provider": "google",
+   "input_per_1m": 4,
+   "output_per_1m": 20,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier."
+  },
+  "gemini-4-neon": {
+   "provider": "google",
+   "input_per_1m": 3,
+   "output_per_1m": 15,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier."
+  },
+  "gemini-4-hydrogen": {
+   "provider": "google",
+   "input_per_1m": 1.5,
+   "output_per_1m": 7.5,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier."
+  },
+  "gemini-4-argon": {
+   "provider": "google",
+   "input_per_1m": 4,
+   "output_per_1m": 20,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier. Deprecated; from 2026-12-15 requests route to gemini-4-carbon at its rates."
+  },
+  "gemini-3.8-flash": {
+   "provider": "google",
+   "input_per_1m": 0.75,
+   "output_per_1m": 3.75,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier. Promo rate through 2026-12-31; $1.50 in / $7.50 out from 2027-01-01."
+  },
+  "gemini-3.5-flash-lite": {
+   "provider": "google",
+   "input_per_1m": 0.3,
+   "output_per_1m": 2.5,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier."
+  },
+  "gemini-3.1-flash-lite": {
+   "provider": "google",
+   "input_per_1m": 0.25,
+   "output_per_1m": 1.5,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier. Text/image/video input rate."
+  },
+  "gemini-3.1-pro-preview": {
+   "provider": "google",
+   "input_per_1m": 2,
+   "output_per_1m": 12,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier. Prompts <= 200k tokens; above that $4 in / $18 out."
+  },
+  "gemini-3-flash-preview": {
+   "provider": "google",
+   "input_per_1m": 0.5,
+   "output_per_1m": 3,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier. Text/image/video input rate."
+  },
+  "gemini-2.5-flash-lite": {
+   "provider": "google",
+   "input_per_1m": 0.1,
+   "output_per_1m": 0.4,
+   "billing": "paid",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Paid tier. Text/image/video input rate."
+  },
+  "deepseek-flash": {
+   "provider": "deepseek",
+   "input_per_1m": 0.3,
+   "output_per_1m": 1.2,
+   "billing": "paid",
+   "source": "https://api-docs.deepseek.com/quick_start/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Peak-hour rate, cache miss (conservative upper bound). Off-peak is half: $0.15 in / $0.60 out. Legacy names deepseek-v4-flash and deepseek-v4-flash-vision-exp bill at this price."
+  },
+  "deepseek-v4-pro": {
+   "provider": "deepseek",
+   "input_per_1m": 1.32,
+   "output_per_1m": 3.96,
+   "billing": "paid",
+   "source": "https://api-docs.deepseek.com/quick_start/pricing",
+   "retrieved": "2026-12-04",
+   "note": "Peak-hour rate, cache miss (conservative upper bound). Off-peak is half: $0.66 in / $1.98 out."
+  },
+  "openai/gpt-oss-120b": {
+   "provider": "groq",
+   "input_per_1m": 0.33,
+   "output_per_1m": 0.71,
+   "billing": "paid",
+   "source": "https://console.groq.com/docs/models",
+   "retrieved": "2026-12-04",
+   "note": "GroqCloud price per 1M tokens (the groq.com/pricing page lists no prices)."
+  },
+  "openai/gpt-oss-20b": {
+   "provider": "groq",
+   "input_per_1m": 0.17,
+   "output_per_1m": 0.36,
+   "billing": "paid",
+   "source": "https://console.groq.com/docs/models",
+   "retrieved": "2026-12-04",
+   "note": "GroqCloud price per 1M tokens (the groq.com/pricing page lists no prices)."
+  },
+  "qwen/qwen3.8-27b": {
+   "provider": "groq",
+   "input_per_1m": 0.8,
+   "output_per_1m": 4.0,
+   "billing": "paid",
+   "source": "https://console.groq.com/docs/models",
+   "retrieved": "2026-12-04",
+   "note": "GroqCloud price per 1M tokens (the groq.com/pricing page lists no prices)."
+  },
+  "nvidia/nemotron-3-ultra-550b-a55b": {
+   "provider": "nvidia",
+   "input_per_1m": 0.25,
+   "output_per_1m": 2.0,
+   "billing": "free_tier_notional",
+   "source": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+   "retrieved": "2026-12-04",
+   "note": "Run on NVIDIA's free API endpoint (https://build.nvidia.com/nvidia/nemotron-3-ultra-550b-a55b), so the real bill is $0. Rates are the lowest paid provider price on OpenRouter at retrieval ($0.25 in / $2 out, other providers $0.50-$0.60 in), used as a notional reference only."
+  },
+  "qwen3.5:4b": {
+   "provider": "local",
+   "input_per_1m": 0,
+   "output_per_1m": 0,
+   "billing": "local",
+   "source": "https://ollama.com/library/qwen3.5",
+   "retrieved": "2026-12-04",
+   "note": "Runs locally on Ollama. No API cost; electricity and hardware not counted."
+  }
+ }
+}

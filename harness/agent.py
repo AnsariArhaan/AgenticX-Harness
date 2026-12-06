@@ -48,6 +48,7 @@ async def run_case(client, session, model, prompt, tools, max_steps=10):
         "steps": 0,
         "prompt_tokens": 0,
         "completion_tokens": 0,
+        "usage_missing": 0,
     }
     try:
         for step in range(max_steps):
@@ -56,6 +57,8 @@ async def run_case(client, session, model, prompt, tools, max_steps=10):
             if r.usage:
                 log["prompt_tokens"] += r.usage.prompt_tokens
                 log["completion_tokens"] += r.usage.completion_tokens
+            else:
+                log["usage_missing"] += 1
             msg = r.choices[0].message
             if not msg.tool_calls:
                 log["answer"] = msg.content or ""
