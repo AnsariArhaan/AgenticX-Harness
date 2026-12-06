@@ -50,10 +50,10 @@ $env:MODEL='nvidia/nemotron-3-ultra-550b-a55b'
 
 | Model | Pass | Fail | Success rate | Cost |
 |---|---|---|---|---|
-| nvidia/nemotron-3-ultra-550b-a55b | 22 | 3 | 88% (95% CI 70-96%) | $0.0158 total, $0.0007 per success |
+| nvidia/nemotron-3-ultra-550b-a55b | 22 | 3 | 88% (95% CI 70-96%) | $0.0301 total, $0.0014 per success (notional, see Cost) |
 | qwen3.5:4b (local, no thinking) | 11 | 14 | 44% | $0 |
 
-Cost is notional (token counts times a fixed price). The runs are single samples and the models are not deterministic: C06 passed in an earlier run of the same model and failed in this one.
+Cost is token counts times the model's price in `harness/prices.json` (see the Cost section). The runs are single samples and the models are not deterministic: C06 passed in an earlier run of the same model and failed in this one.
 
 ## Failure analysis (nemotron run)
 
@@ -66,3 +66,16 @@ Cost is notional (token counts times a fixed price). The runs are single samples
 - 25 cases and one run per model is a small sample, the confidence interval is wide
 - Checks are rule based, not a judge model
 - Only one MCP server and one notes snapshot are covered
+
+## Cost
+
+Cost is computed after each run, not predicted. The runner sums the prompt and completion tokens the provider reports for every API call and multiplies them by the model's rates in `harness/prices.json` (USD per 1M tokens).
+
+- Each entry has a `source` URL and a `retrieved` date. Rates were copied from OpenAI, Anthropic, Google, DeepSeek and Groq pages on 2026-12-04. Vendors change prices, so re-check before relying on them.
+- `billing` tells you what the number means: `paid` is the real API price, `free_tier_notional` means the model ran free and the cost is a reference price times tokens (real bill $0), `local` means $0.
+- A model not in the file prints `cost: n/a, price unknown`. It is never costed at a guessed rate.
+- If a provider returns no token usage for some responses, the run prints a warning that tokens and cost are undercounted.
+- Not counted: prompt-cache discounts or surcharges (all input is priced at the base rate), batch or flex discounts, DeepSeek off-peak half price (the peak rate is used), and Gemini/Claude long-prompt tiers.
+- nemotron-3-ultra ran on NVIDIA's free endpoint. Its notional rates ($0.25 in / $2 out) are the lowest paid provider price listed on OpenRouter on 2026-12-04, so treat that figure as a reference only. Earlier versions of this README used a flat $0.20 / $0.40 for every model, which was a placeholder.
+
+Run the pricing tests with `python -m unittest tests.test_pricing`.
